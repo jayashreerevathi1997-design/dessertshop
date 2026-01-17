@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - The Dessert House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #ffe4e6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: #8b4513;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #8b4513;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-link {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 100;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: #fff5f5;
+            color: #c41e3a;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 120px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            border: 2px solid #8b4513;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: transparent;
+            color: #8b4513;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .login-btn:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 40px 60px;
+            text-align: center;
+        }
+
+        .about-section h1 {
+            color: #c41e3a;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            color: #c41e3a;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .intro-text {
+            color: #333;
+            font-size: 1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Features Section */
+        .features-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .feature-column {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        .feature-item {
+            text-align: center;
+            max-width: 250px;
+        }
+
+        .feature-item h3 {
+            color: #c41e3a;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .feature-item p {
+            color: #333;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .store-image {
+            width: 350px;
+            height: auto;
+        }
+
+        .store-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Story Section */
+        .story-section {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            text-align: center;
+        }
+
+        .story-section p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        /* Stats Section */
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffd1d1 0%, #ffb3b3 100%);
+            border-radius: 15px;
+            padding: 30px 50px;
+            text-align: center;
+        }
+
+        .stat-card .icon {
+            font-size: 2rem;
+            color: #c41e3a;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            color: #c41e3a;
+            font-size: 1.3rem;
+        }
+
+        .brand-text {
+            text-align: center;
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 40px;
+        }
+
+        /* Dreams Section */
+        .dreams-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 60px;
+            background: linear-gradient(180deg, #ffe4e6 0%, #ffd1d4 100%);
+        }
+
+        .dreams-content {
+            max-width: 500px;
+        }
+
+        .dreams-content h2 {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .dreams-content p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .dreams-image img {
+            width: 400px;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* Award Banner */
+        .award-banner {
+            background: #c41e3a;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .award-banner p {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        /* Footer Wave */
+        .footer-wave {
+            height: 60px;
+            background: linear-gradient(180deg, #c41e3a 0%, #f8b4bc 100%);
+            position: relative;
+        }
+
+        .footer-wave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8b4bc' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,149.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat;
+            background-size: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8b4bc;
+            padding: 30px 40px;
+        }
+
+        .footer-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .footer-logo span {
+            color: #8b4513;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 60px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: #8b0000;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+            font-size: 0.9rem;
+            background: #f8b4bc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Group 8.png" alt="The Dessert House Logo">
+            <span class="logo-text">The Dessert House</span>
+        </a>
+        <nav>
+            <a href="aboutus.html">About Us</a>
+            <div class="dropdown">
+                <a href="alldesserts.html" class="dropdown-link">Desserts</a>
+                <div class="dropdown-menu">
+                    <a href="alldesserts.html">All Desserts</a>
+                    <a href="pastries.html">Pastry</a>
+                    <a href="brownies.html">Brownies</a>
+                    <a href="tarts.html">Tart</a>
+                    <a href="teacakes.html">Tea Cake</a>
+                    <a href="cupcakes.html">Cup Cake</a>
+                    <a href="jarcakes.html">Jar Cake</a>
+                    <a href="#">Combos</a>
+                </div>
+            </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button>&#128269;</button>
+        </div>
+        <button class="login-btn">Log In / Sign Up</button>
+    </header>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <h1>About Us</h1>
+        <p class="tagline">Food of The Gods, Freshly Baked!</p>
+        <p class="intro-text">Since 2024, we've been serving our guests the best quality treats, traditionally made and presented with care.</p>
+
+        <!-- Features Container -->
+        <div class="features-container">
+            <!-- Left Column -->
+            <div class="feature-column">
+                <div class="feature-item">
+                    <h3>Authentic Recipes</h3>
+                    <p>Our products are based on traditional home-style recipes using fresh ingredients.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Baked With Love</h3>
+                    <p>Our passion for baking is poured into every recipe, serving smiles on a plate everyday.</p>
+                </div>
+            </div>
+
+            <!-- Center Image -->
+            <div class="store-image">
+                <img src="images/image 2.png" alt="The Dessert House Store">
+            </div>
+
+            <!-- Right Column -->
+            <div class="feature-column">
+                <div class="feature-item">
+                    <h3>Committed To Quality</h3>
+                    <p>From our ingredients to our kitchen operations and guest services, we always prioritize quality.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Honestly Priced</h3>
+                    <p>We constantly strive to offer the best products at the right prices.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Section -->
+        <div class="story-section">
+            <p>"The dessert house" would be a dedicated establishment for sweet foods and indulgent range of offerings that include brownies, cakes, desserts, chocolates, breads, and savouries.</p>
+            <p>From our humble beginnings in 2024, when the first The dessert house pastry store opened its doors at the place of Karaikudi, Tamil Nadu, India, we've grown to become a Pan-India chain of patisseries with stores in over 10 cities.</p>
+            <p>Our mission is to spread happiness by serving smiles on a plate, and this journey continues as we open The dessert house patisseries across the country.</p>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="icon">&#127963;</div>
+                <h3>Founded in 2024</h3>
+            </div>
+            <div class="stat-card">
+                <div class="icon">&#128205;</div>
+                <h3>10 Cities</h3>
+            </div>
+            <div class="stat-card">
+                <div class="icon">&#127856;</div>
+                <h3>20+ Unique Desserts</h3>
+            </div>
+        </div>
+
+        <p class="brand-text">We as a brand believe in the power of wishes.</p>
+    </section>
+
+    <!-- Dreams Section -->
+    <section class="dreams-section">
+        <div class="dreams-content">
+            <h2>Remember the days when you believed anything was possible?</h2>
+            <p>When dreams felt like they were within reach? We want to bring that sense of wonder back to your life.</p>
+            <p>With every cake we create, we aim to spark joy and remind you that dreams do come true.</p>
+            <p>At the heart of our journey is constant innovation. Our in-house R & D centre helps us discover new flavours, reimagine classic desserts, and craft experiences that delight with every bite.</p>
+            <p>This commitment to creativity and quality has not only won hearts but also earned us industry recognition, including winning the Swiggy Award for Best Dessert Brand a milestone that sweetly affirms our mission.</p>
+        </div>
+        <div class="dreams-image">
+            <img src="images/image 4.png" alt="Delicious Desserts">
+        </div>
+    </section>
+
+    <!-- Award Banner -->
+    <div class="award-banner">
+        <p>Swiggy Award for Best Dessert Brand</p>
+    </div>
+
+    <!-- Footer Wave -->
+    <div class="footer-wave"></div>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">Quick links</h3>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/Group 8.png" alt="The Dessert House Logo">
+                <span>The Dessert House</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="#">Desserts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <p>&#128222; +91 987 654 3210</p>
+                <p>&#9993; Contact@thedesserthouse.in</p>
+                <div class="social-icons">
+                    <a href="#">&#9658;</a>
+                    <a href="#">&#9679;</a>
+                    <a href="#">&#9675;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <p class="copyright">2024@thedesserthousein</p>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blogs - The Dessert House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #ffe4e6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: #8b4513;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #8b4513;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-link {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 100;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: #fff5f5;
+            color: #c41e3a;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 120px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            border: 2px solid #8b4513;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: transparent;
+            color: #8b4513;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .login-btn:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: #c41e3a;
+            font-size: 2.5rem;
+            padding: 40px 0 30px;
+        }
+
+        /* Blogs Section */
+        .blogs-section {
+            padding: 20px 60px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .blog-card {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 60px;
+            align-items: flex-start;
+        }
+
+        .blog-image-container {
+            flex-shrink: 0;
+            width: 280px;
+            background: #fff5f5;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .blog-image-container img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .blog-date {
+            color: #c41e3a;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .blog-card-title {
+            color: #c41e3a;
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .blog-content {
+            flex: 1;
+        }
+
+        .blog-content h2 {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .blog-content p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .blog-content h3 {
+            color: #c41e3a;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .blog-quote {
+            color: #333;
+            font-size: 0.95rem;
+            line-height: 1.8;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        .read-more-btn {
+            display: inline-block;
+            background: #c41e3a;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .read-more-btn:hover {
+            background: #a01830;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Footer Wave */
+        .footer-wave {
+            height: 60px;
+            background: linear-gradient(180deg, #ffe4e6 0%, #f8b4bc 100%);
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .footer-wave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8b4bc' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,149.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat;
+            background-size: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8b4bc;
+            padding: 30px 40px;
+        }
+
+        .footer-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .footer-logo span {
+            color: #8b4513;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 60px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: #8b0000;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+            font-size: 0.9rem;
+            background: #f8b4bc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Group 8.png" alt="The Dessert House Logo">
+            <span class="logo-text">The Dessert House</span>
+        </a>
+        <nav>
+            <a href="aboutus.html">About Us</a>
+            <div class="dropdown">
+                <a href="alldesserts.html" class="dropdown-link">Desserts</a>
+                <div class="dropdown-menu">
+                    <a href="alldesserts.html">All Desserts</a>
+                    <a href="pastries.html">Pastry</a>
+                    <a href="brownies.html">Brownies</a>
+                    <a href="tarts.html">Tart</a>
+                    <a href="teacakes.html">Tea Cake</a>
+                    <a href="cupcakes.html">Cup Cake</a>
+                    <a href="jarcakes.html">Jar Cake</a>
+                    <a href="#">Combos</a>
+                </div>
+            </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button>&#128269;</button>
+        </div>
+        <button class="login-btn">Log In / Sign Up</button>
+    </header>
+
+    <!-- Page Title -->
+    <h1 class="page-title">Blogs</h1>
+
+    <!-- Blogs Section -->
+    <section class="blogs-section">
+        <!-- Blog 1 - Raksha Bandhan -->
+        <div class="blog-card">
+            <div class="blog-image-container">
+                <img src="images/Component 32.png" alt="Raksha Bandhan Celebration">
+                <p class="blog-date">29th July, 2025</p>
+                <p class="blog-card-title">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</p>
+            </div>
+            <div class="blog-content">
+                <h2>Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</h2>
+                <p>Raksha Bandhan is not just about tying a Rakhi on your brother's wrist; it's about cherishing the special sibling bond you have with them. No matter if you live in the same house or in different cities, celebrating Raksha Bandhan deepens your connection. It's an opportunity to slow down and express love to your siblings.</p>
+                <p>Why not try something different this year? Whether you are celebrating in person or online, we've compiled a list of thoughtful Rakhi celebration ideas, including online Rakhi celebration ideas and gifting suggestions to make your Raksha Bandhan special.</p>
+                <h3>Personalised Rakhi and Sweet Delight</h3>
+                <p>This one is one of the most heartfelt and creative Rakhi ideas. Make a Rakhi by yourself or customise one you've bought. Pair it with Theobroma's Raksha Bandhan Chocolate Rochers Gift Box or Raksha Bandhan Mithai Confectionery Box and a thoughtful card. It is a tiny yet kind gesture (and tasty).</p>
+                <h3>Cakes That Say It All</h3>
+                <div class="btn-container">
+                    <a href="#" class="read-more-btn">Click to read</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog 2 - Happy Wife Day -->
+        <div class="blog-card">
+            <div class="blog-image-container">
+                <img src="images/Component 36.png" alt="Happy Wife Day">
+                <p class="blog-date">29th July, 2025</p>
+                <p class="blog-card-title">Happy Wife Day Quotes, Wishes & Messages to Make Her Smile</p>
+            </div>
+            <div class="blog-content">
+                <h2>Happy Wife Day Quotes, Wishes & Messages to Make Her Smile</h2>
+                <p>Every love story is unique, but the bond between a husband and wife is something truly timeless. Wife's Day is the perfect moment to pause, appreciate, and remind her how much she means to you. Words have a way of reaching the heart like nothing else, and sometimes a simple line can carry the weight of a thousand emotions. Whether you're looking for Happy Wife Day quotes, heartfelt wishes, or short and sweet messages, here's a collection to help you put your feelings into words.</p>
+                <h3>Happy Wife Day Quotes</h3>
+                <p>Here are some thoughtful wife day quotes you can share to express your gratitude and admiration:</p>
+                <p class="blog-quote">"A wife is not just a partner; she is the heart of the home and the soul of love."</p>
+                <p class="blog-quote">"Behind every happy man is a wife who believed in him even when he doubted himself."</p>
+                <p class="blog-quote">"A good wife brings joy to your life, strength to your struggles, and peace to your soul."</p>
+                <p class="blog-quote">"Marriage isn't about finding someone you can live with—it's about finding someone you can't live without. That's my wife."</p>
+                <p class="blog-quote">"A wife's love is the most beautiful chapter in a man's story."</p>
+                <div class="btn-container">
+                    <a href="#" class="read-more-btn">Click to read</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog 3 - Raksha Bandhan (repeated) -->
+        <div class="blog-card">
+            <div class="blog-image-container">
+                <img src="images/Component 32.png" alt="Raksha Bandhan Celebration">
+                <p class="blog-date">29th July, 2025</p>
+                <p class="blog-card-title">Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</p>
+            </div>
+            <div class="blog-content">
+                <h2>Raksha Bandhan Celebration Ideas to Make the Day Truly Memorable</h2>
+                <p>Raksha Bandhan is not just about tying a Rakhi on your brother's wrist; it's about cherishing the special sibling bond you have with them. No matter if you live in the same house or in different cities, celebrating Raksha Bandhan deepens your connection. It's an opportunity to slow down and express love to your siblings.</p>
+                <p>Why not try something different this year? Whether you are celebrating in person or online, we've compiled a list of thoughtful Rakhi celebration ideas, including online Rakhi celebration ideas and gifting suggestions to make your Raksha Bandhan special.</p>
+                <h3>Personalised Rakhi and Sweet Delight</h3>
+                <p>This one is one of the most heartfelt and creative Rakhi ideas. Make a Rakhi by yourself or customise one you've bought. Pair it with Theobroma's Raksha Bandhan Chocolate Rochers Gift Box or Raksha Bandhan Mithai Confectionery Box and a thoughtful card. It is a tiny yet kind gesture (and tasty).</p>
+                <h3>Cakes That Say It All</h3>
+                <div class="btn-container">
+                    <a href="#" class="read-more-btn">Click to read</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog 4 - Happy Wife Day (repeated) -->
+        <div class="blog-card">
+            <div class="blog-image-container">
+                <img src="images/Component 36.png" alt="Happy Wife Day">
+                <p class="blog-date">29th July, 2025</p>
+                <p class="blog-card-title">Happy Wife Day Quotes, Wishes & Messages to Make Her Smile</p>
+            </div>
+            <div class="blog-content">
+                <h2>Happy Wife Day Quotes, Wishes & Messages to Make Her Smile</h2>
+                <p>Every love story is unique, but the bond between a husband and wife is something truly timeless. Wife's Day is the perfect moment to pause, appreciate, and remind her how much she means to you. Words have a way of reaching the heart like nothing else, and sometimes a simple line can carry the weight of a thousand emotions. Whether you're looking for Happy Wife Day quotes, heartfelt wishes, or short and sweet messages, here's a collection to help you put your feelings into words.</p>
+                <h3>Happy Wife Day Quotes</h3>
+                <p>Here are some thoughtful wife day quotes you can share to express your gratitude and admiration:</p>
+                <p class="blog-quote">"A wife is not just a partner; she is the heart of the home and the soul of love."</p>
+                <p class="blog-quote">"Behind every happy man is a wife who believed in him even when he doubted himself."</p>
+                <p class="blog-quote">"A good wife brings joy to your life, strength to your struggles, and peace to your soul."</p>
+                <p class="blog-quote">"Marriage isn't about finding someone you can live with—it's about finding someone you can't live without. That's my wife."</p>
+                <p class="blog-quote">"A wife's love is the most beautiful chapter in a man's story."</p>
+                <div class="btn-container">
+                    <a href="#" class="read-more-btn">Click to read</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Wave -->
+    <div class="footer-wave"></div>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">Quick links</h3>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/Group 8.png" alt="The Dessert House Logo">
+                <span>The Dessert House</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="alldesserts.html">Desserts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <p>&#128222; +91 987 654 3210</p>
+                <p>&#9993; Contact@thedesserthouse.in</p>
+                <div class="social-icons">
+                    <a href="#">&#9658;</a>
+                    <a href="#">&#9679;</a>
+                    <a href="#">&#9675;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <p class="copyright">2024@thedesserthousein</p>
+</body>
+</html>

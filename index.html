@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Dessert House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #ffe4e6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: #8b4513;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #8b4513;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-link {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 100;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: #fff5f5;
+            color: #c41e3a;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-link.active {
+            color: #c41e3a;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 120px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            border: 2px solid #8b4513;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: transparent;
+            color: #8b4513;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .login-btn:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 0 40px;
+            margin-bottom: 40px;
+        }
+
+        .hero img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 20px 40px;
+        }
+
+        .products h2 {
+            text-align: center;
+            color: #8b4513;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff5f5;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            color: #8b4513;
+            font-size: 1.1rem;
+            font-weight: normal;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .testimonials h2 {
+            color: #c41e3a;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .testimonial-card {
+            background: #fff5f5;
+            border-radius: 20px;
+            padding: 30px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card p {
+            color: #333;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card .author {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .testimonial-wave {
+            height: 60px;
+            background: #c41e3a;
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            margin-top: 20px;
+        }
+
+        /* Best Seller Combos */
+        .best-sellers {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .best-sellers h2 {
+            color: #c41e3a;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .combo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .combo-card {
+            background: #fff5f5;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .combo-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .combo-card h3 {
+            color: #c41e3a;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8b4bc;
+            padding: 30px 40px;
+            margin-top: 40px;
+        }
+
+        .footer-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .footer-logo span {
+            color: #8b4513;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 60px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: #8b0000;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+            font-size: 0.9rem;
+        }
+
+        /* Bottom Banner */
+        .bottom-banner {
+            padding: 0 40px 40px;
+            position: relative;
+        }
+
+        .bottom-banner img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .order-btn {
+            position: absolute;
+            right: 80px;
+            bottom: 80px;
+            background: #c41e3a;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: #a01830;
+        }
+
+        /* Login Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .login-modal {
+            background: white;
+            border-radius: 20px;
+            padding: 30px 40px;
+            width: 350px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #c41e3a;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-modal h2 {
+            font-size: 1.5rem;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .login-modal input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .login-modal input::placeholder {
+            color: #999;
+        }
+
+        .with-email {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .with-email a {
+            color: #333;
+            text-decoration: underline;
+            font-size: 0.9rem;
+        }
+
+        .get-otp-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f8d7da;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: #333;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .get-otp-btn:hover {
+            background: #f5c6cb;
+        }
+
+        .terms-text {
+            font-size: 0.85rem;
+            color: #333;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        .terms-text a {
+            color: #333;
+            font-weight: bold;
+        }
+
+        .error-msg {
+            color: #c41e3a;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .otp-screen {
+            display: none;
+        }
+
+        .otp-screen.active {
+            display: block;
+        }
+
+        .phone-screen.hidden {
+            display: none;
+        }
+
+        .otp-inputs {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .otp-inputs input {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            font-size: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .resend-text {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .resend-text a {
+            color: #c41e3a;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 12px;
+            background: #c41e3a;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        .verify-btn:hover {
+            background: #a01830;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #666;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">
+            <img src="images/Group 8.png" alt="The Dessert House Logo">
+            <span class="logo-text">The Dessert House</span>
+        </a>
+        <nav>
+            <a href="aboutus.html">About Us</a>
+            <div class="dropdown">
+                <a href="alldesserts.html" class="dropdown-link">Desserts</a>
+                <div class="dropdown-menu">
+                    <a href="alldesserts.html">All Desserts</a>
+                    <a href="pastries.html">Pastry</a>
+                    <a href="brownies.html">Brownies</a>
+                    <a href="tarts.html">Tart</a>
+                    <a href="teacakes.html">Tea Cake</a>
+                    <a href="cupcakes.html">Cup Cake</a>
+                    <a href="jarcakes.html">Jar Cake</a>
+                    <a href="#">Combos</a>
+                </div>
+            </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button>&#128269;</button>
+        </div>
+        <button class="login-btn" onclick="openLoginModal()">Log In / Sign Up</button>
+    </header>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="login-modal">
+            <button class="close-btn" onclick="closeLoginModal()">&times;</button>
+
+            <!-- Phone Number Screen -->
+            <div class="phone-screen" id="phoneScreen">
+                <h2>Login / Sign Up</h2>
+                <input type="tel" id="phoneInput" placeholder="Enter Mobile Number" maxlength="10" oninput="validatePhone()">
+                <p class="error-msg" id="errorMsg">Please enter a valid 10-digit mobile number</p>
+                <div class="with-email">
+                    <a href="#">With Email</a>
+                </div>
+                <button class="get-otp-btn" id="getOtpBtn" onclick="getOTP()">Get OTP &rarr;</button>
+                <p class="terms-text">By continuing I agree to The Dessert House's <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a>.</p>
+            </div>
+
+            <!-- OTP Screen -->
+            <div class="otp-screen" id="otpScreen">
+                <h2>Enter OTP</h2>
+                <p style="color: #666; margin-bottom: 20px; font-size: 0.9rem;">OTP sent to <span id="displayPhone"></span></p>
+                <div class="otp-inputs">
+                    <input type="text" maxlength="1" id="otp1" oninput="moveToNext(this, 'otp2')">
+                    <input type="text" maxlength="1" id="otp2" oninput="moveToNext(this, 'otp3')">
+                    <input type="text" maxlength="1" id="otp3" oninput="moveToNext(this, 'otp4')">
+                    <input type="text" maxlength="1" id="otp4" oninput="moveToNext(this, null)">
+                </div>
+                <p class="resend-text">Didn't receive OTP? <a onclick="resendOTP()">Resend</a></p>
+                <button class="verify-btn" onclick="verifyOTP()">Verify &rarr;</button>
+                <a class="back-link" onclick="goBack()">Change Phone Number</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <img src="images/Property 1=Group 14.png" alt="Delicious Desserts">
+    </section>
+
+    <!-- Products Section -->
+    <section class="products">
+        <h2>Our Products</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <img src="images/Component 2.png" alt="Pastries">
+                <h3>Pastries</h3>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 14.png" alt="Brownies">
+                <h3>Brownies</h3>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 12.png" alt="Jar Cakes">
+                <h3>Jar Cakes</h3>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 14.png" alt="Chocolate Cake">
+                <h3>Chocolate Cake</h3>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 26.png" alt="Cupcakes">
+                <h3>Cupcakes</h3>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 20.png" alt="Cream Desserts">
+                <h3>Cream Desserts</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <h2>Testimonials</h2>
+        <div class="testimonial-card">
+            <p>The Dessert House is an outlet which will always top our priority list. Scrumptious warm brownies that melt in your mouth leaving you a heavenly sensation exactly what visiting The Dessert House feels like.</p>
+            <p class="author">Anmol Gaba, Chennai</p>
+            <div class="testimonial-wave"></div>
+        </div>
+    </section>
+
+    <!-- Best Seller Combos Section -->
+    <section class="best-sellers">
+        <h2>Best Seller Combos</h2>
+        <div class="combo-grid">
+            <div class="combo-card">
+                <img src="images/Component 32.png" alt="Assorted Brownies">
+                <h3>Set of Six Assorted<br>Brownies</h3>
+            </div>
+            <div class="combo-card">
+                <img src="images/Component 36.png" alt="Assorted Pastries">
+                <h3>Set of Six Assorted<br>Pastries</h3>
+            </div>
+            <div class="combo-card">
+                <img src="images/Component 34.png" alt="Assorted Pastries">
+                <h3>Set of Six Assorted<br>Pastries</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">Quick links</h3>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/Group 8.png" alt="The Dessert House Logo">
+                <span>The Dessert House</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="#">Desserts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <p>&#128222; +91 987 654 3210</p>
+                <p>&#9993; Contact@thedesserthouse.in</p>
+                <div class="social-icons">
+                    <a href="#">&#9658;</a>
+                    <a href="#">&#9679;</a>
+                    <a href="#">&#9675;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <p class="copyright">2024@thedesserthousein</p>
+
+    <!-- Bottom Banner -->
+    <section class="bottom-banner">
+        <img src="images/Property 1=Group 16.png" alt="Dessert Banner">
+        <button class="order-btn">Order Online</button>
+    </section>
+
+    <script>
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            // Reset to phone screen
+            document.getElementById('phoneScreen').classList.remove('hidden');
+            document.getElementById('otpScreen').classList.remove('active');
+            document.getElementById('phoneInput').value = '';
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function validatePhone() {
+            const phone = document.getElementById('phoneInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            // Only allow digits
+            document.getElementById('phoneInput').value = phone.replace(/\D/g, '');
+            errorMsg.style.display = 'none';
+        }
+
+        function getOTP() {
+            const phone = document.getElementById('phoneInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (phone.length !== 10) {
+                errorMsg.style.display = 'block';
+                return;
+            }
+
+            // Show OTP screen
+            document.getElementById('phoneScreen').classList.add('hidden');
+            document.getElementById('otpScreen').classList.add('active');
+            document.getElementById('displayPhone').textContent = '+91 ' + phone;
+
+            // Focus first OTP input
+            document.getElementById('otp1').focus();
+        }
+
+        function moveToNext(current, nextId) {
+            // Only allow digits
+            current.value = current.value.replace(/\D/g, '');
+
+            if (current.value.length === 1 && nextId) {
+                document.getElementById(nextId).focus();
+            }
+        }
+
+        function goBack() {
+            document.getElementById('phoneScreen').classList.remove('hidden');
+            document.getElementById('otpScreen').classList.remove('active');
+            // Clear OTP inputs
+            document.getElementById('otp1').value = '';
+            document.getElementById('otp2').value = '';
+            document.getElementById('otp3').value = '';
+            document.getElementById('otp4').value = '';
+        }
+
+        function resendOTP() {
+            alert('OTP resent successfully!');
+        }
+
+        function verifyOTP() {
+            const otp1 = document.getElementById('otp1').value;
+            const otp2 = document.getElementById('otp2').value;
+            const otp3 = document.getElementById('otp3').value;
+            const otp4 = document.getElementById('otp4').value;
+
+            if (otp1 && otp2 && otp3 && otp4) {
+                // Redirect to contact page
+                window.location.href = 'contact.html';
+            } else {
+                alert('Please enter the complete OTP');
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLoginModal();
+            }
+        });
+    </script>
+</body>
+</html>

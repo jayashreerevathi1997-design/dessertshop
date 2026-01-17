@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brownies - The Dessert House</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: #ffe4e6;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo img {
+            width: 50px;
+            height: 50px;
+        }
+
+        .logo-text {
+            font-family: 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: #8b4513;
+            font-style: italic;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        nav a:hover {
+            color: #8b4513;
+        }
+
+        /* Dropdown Menu */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-link {
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 180px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            padding: 10px 0;
+            z-index: 100;
+            margin-top: 10px;
+        }
+
+        .dropdown-menu a {
+            display: block;
+            padding: 10px 20px;
+            color: #333;
+            text-decoration: none;
+            font-size: 0.95rem;
+        }
+
+        .dropdown-menu a:hover {
+            background: #fff5f5;
+            color: #c41e3a;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            padding: 5px 15px;
+            background: white;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            padding: 5px;
+            width: 120px;
+        }
+
+        .search-box button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .login-btn {
+            border: 2px solid #8b4513;
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: transparent;
+            color: #8b4513;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .login-btn:hover {
+            background: #8b4513;
+            color: white;
+        }
+
+        /* Page Title */
+        .page-title {
+            text-align: center;
+            color: #c41e3a;
+            font-size: 2rem;
+            padding: 30px 0;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 20px 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #fff5f5;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .product-card h3 {
+            color: #c41e3a;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .product-card .price {
+            color: #333;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+
+        .order-btn {
+            background: #c41e3a;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .order-btn:hover {
+            background: #a01830;
+        }
+
+        /* Footer Wave */
+        .footer-wave {
+            height: 60px;
+            background: linear-gradient(180deg, #ffe4e6 0%, #f8b4bc 100%);
+            margin-top: 40px;
+            position: relative;
+        }
+
+        .footer-wave::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23f8b4bc' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,149.3C960,160,1056,160,1152,149.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat;
+            background-size: cover;
+        }
+
+        /* Footer */
+        footer {
+            background: #f8b4bc;
+            padding: 30px 40px;
+        }
+
+        .footer-title {
+            text-align: center;
+            color: #8b0000;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: underline;
+            margin-bottom: 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .footer-logo span {
+            color: #8b4513;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 60px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a:hover {
+            color: #8b0000;
+        }
+
+        .footer-contact p {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: #c41e3a;
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding: 20px;
+            color: #333;
+            font-size: 0.9rem;
+            background: #f8b4bc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <a href="index.html" class="logo">
+            <img src="images/Group 8.png" alt="The Dessert House Logo">
+            <span class="logo-text">The Dessert House</span>
+        </a>
+        <nav>
+            <a href="aboutus.html">About Us</a>
+            <div class="dropdown">
+                <a href="alldesserts.html" class="dropdown-link">Desserts</a>
+                <div class="dropdown-menu">
+                    <a href="alldesserts.html">All Desserts</a>
+                    <a href="pastries.html">Pastry</a>
+                    <a href="brownies.html">Brownies</a>
+                    <a href="tarts.html">Tart</a>
+                    <a href="teacakes.html">Tea Cake</a>
+                    <a href="cupcakes.html">Cup Cake</a>
+                    <a href="jarcakes.html">Jar Cake</a>
+                    <a href="#">Combos</a>
+                </div>
+            </div>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="search-box">
+            <input type="text" placeholder="Search">
+            <button>&#128269;</button>
+        </div>
+        <button class="login-btn">Log In / Sign Up</button>
+    </header>
+
+    <!-- Page Title -->
+    <h1 class="page-title">Brownies</h1>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="products-grid">
+            <!-- Row 1 -->
+            <div class="product-card">
+                <img src="images/scrumptious-kit-kat-pastries-past0211choc-CCC_0 1.png" alt="Kitkat Brownie">
+                <h3>Kitkat Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="product-card">
+                <img src="images/tasty-chocolate-truffle-past0162choc-AAA_0 1.png" alt="Classic Walnut Brownie">
+                <h3>Classic Walnut Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 14.png" alt="Double Chocolate Brownie">
+                <h3>Double Chocolate Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="product-card">
+                <img src="images/scrumptious-kit-kat-pastries-past0211choc-CCC_0 1.png" alt="Kitkat Brownie">
+                <h3>Kitkat Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="product-card">
+                <img src="images/tasty-chocolate-truffle-past0162choc-AAA_0 1.png" alt="Classic Walnut Brownie">
+                <h3>Classic Walnut Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+            <div class="product-card">
+                <img src="images/Component 14.png" alt="Double Chocolate Brownie">
+                <h3>Double Chocolate Brownie</h3>
+                <p class="price">Rs. 119/-</p>
+                <button class="order-btn">Order Online</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Wave -->
+    <div class="footer-wave"></div>
+
+    <!-- Footer -->
+    <footer>
+        <h3 class="footer-title">Quick links</h3>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="images/Group 8.png" alt="The Dessert House Logo">
+                <span>The Dessert House</span>
+            </div>
+            <div class="footer-links">
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="#">Desserts</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="blogs.html">Blogs</a></li>
+                </ul>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Refund Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <p>&#128222; +91 987 654 3210</p>
+                <p>&#9993; Contact@thedesserthouse.in</p>
+                <div class="social-icons">
+                    <a href="#">&#9658;</a>
+                    <a href="#">&#9679;</a>
+                    <a href="#">&#9675;</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <p class="copyright">2024@thedesserthousein</p>
+</body>
+</html>
